@@ -1,0 +1,59 @@
+@base_url=http://localhost:3000
+
+# test token
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aGVudGljYXRlZF91c2VyIiwic3ViIjoiMSJ9.PQw485CMwhOiyo5vwFMg-gWU20G5JCktTSWUryC_EM4
+@super_admin_token=token
+
+###
+GET {{base_url}}/students
+Authorization: Bearer {{token}}
+
+### for super admins
+GET {{base_url}}/students
+Authorization: Bearer {{super_admin_token}}
+
+###
+GET {{base_url}}/students?id=eq.2
+Authorization: Bearer {{token}}
+
+###
+GET {{base_url}}/students?select=first_name,last_name
+Authorization: Bearer {{token}}
+
+###
+GET {{base_url}}/students?select=first_name,last_name&last_name=eq.lovelace
+Authorization: Bearer {{token}}
+
+
+###
+POST {{base_url}}/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id": 1,
+  "first_name": "Linus",
+  "last_name": "Torvald"
+}
+
+### update
+PATCH {{base_url}}/students?id=eq.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "first_name": "Linus",
+  "last_name": "Torvald"
+} 
+
+### delete
+DELETE {{base_url}}/students?id=eq.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### pagination
+GET {{base_url}}/students?limit=2&offset=0
+Authorization: Bearer {{token}}
+
+### rpc
+GET {{base_url}}/rpc/get_student_by_id?student_id=1

@@ -1,0 +1,1 @@
+docker run --rm -p 3000:3000 -e PGRST_DB_URI="postgres://authenticator:authenticator_pass@host.docker.internal:5432/minis" -e PGRST_DB_SCHEMAS="api" -e PGRST_JWT_SECRET="reallyreallyreallyreallyverysafe" -e PGRST_DB_ANON_ROLE="web_anon" postgrest/postgrest
